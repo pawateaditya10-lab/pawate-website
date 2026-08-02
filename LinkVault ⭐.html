@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/Administrator/Downloads/linkvault.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkVault ⭐</title>
+<style>
+  :root{
+    --bg:#12141a;
+    --surface:#1b1e26;
+    --surface-2:#242833;
+    --border:#2e3340;
+    --text:#eef0f4;
+    --muted:#9aa0ae;
+    --accent:#e8a33d;
+    --accent-ink:#5fb3a3;
+    --danger:#e2685f;
+    --shadow: 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #1a1e2a 0%, transparent 60%),
+      radial-gradient(1000px 500px at 100% 0%, #191c26 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .eyebrow{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  header.top{
+    position:sticky; top:0; z-index:40;
+    background:rgba(18,20,26,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .top-row{
+    display:flex; align-items:center; gap:16px;
+    padding:14px 22px;
+  }
+  .top-row.row2{
+    padding-top:0; padding-bottom:12px;
+    justify-content:space-between; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:baseline; gap:10px; flex:none;}
+  .brand .lamp{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 12px 3px rgba(232,163,61,.55);
+  }
+  .brand h1{margin:0; font-size:19px; font-weight:700; letter-spacing:-.01em;}
+  .brand .tag{color:var(--muted); font-size:12px;}
+  .search-wrap{flex:1; display:flex; align-items:center; gap:8px; max-width:420px; min-width:160px;}
+  .search-wrap input{
+    width:100%; background:var(--surface-2); border:1px solid var(--border);
+    border-radius:10px; padding:9px 12px; color:var(--text); font-size:13.5px;
+  }
+  .search-wrap input:focus{outline:none; border-color:var(--accent-ink);}
+  .toolbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; flex:none;}
+  button{
+    font-family:inherit; cursor:pointer; border-radius:9px;
+    border:1px solid var(--border);
+    background:var(--surface-2);
+    color:var(--text);
+    padding:9px 14px;
+    font-size:13.5px;
+    font-weight:600;
+    display:inline-flex; align-items:center; gap:7px;
+    transition:transform .12s ease, border-color .12s ease, background .12s ease;
+    white-space:nowrap;
+  }
+  button:hover{border-color:#3c4254; background:#282d3a; transform:translateY(-1px);}
+  button:active{transform:translateY(0);}
+  button.primary{background:var(--accent); border-color:var(--accent); color:#20150a;}
+  button.primary:hover{filter:brightness(1.06);}
+  button.ink{background:var(--accent-ink); border-color:var(--accent-ink); color:#0d201c;}
+  button.ghost{background:transparent;}
+  button.danger{color:var(--danger); border-color:#4a2f2d;}
+  button.icon-only{padding:9px 10px;}
+  button.small{padding:5px 9px; font-size:11.5px;}
+  button:disabled{opacity:.45; cursor:not-allowed; transform:none;}
+  #saveStatus{font-size:12px; color:var(--muted); min-width:88px;}
+  #saveStatus.dirty{color:var(--accent);}
+  #saveStatus.saved{color:var(--accent-ink);}
+
+  .tabs{display:flex; gap:4px; flex-wrap:wrap; background:var(--surface); border:1px solid var(--border); border-radius:11px; padding:4px;}
+  .tab{
+    background:transparent; border:none; border-radius:8px; padding:7px 13px;
+    font-size:12.5px; font-weight:700; color:var(--muted);
+  }
+  .tab:hover{background:var(--surface-2); transform:none; border:none;}
+  .tab.active{background:var(--accent); color:#20150a;}
+
+  main{max-width:1180px; margin:0 auto; padding:26px 22px 90px;}
+  section.block{margin-bottom:40px;}
+  .block-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; gap:10px; flex-wrap:wrap;}
+  .block-head h2{margin:0; font-size:15px; font-weight:700;}
+  .block-head .eyebrow{margin-bottom:2px; display:block;}
+
+  .grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));}
+  .img-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(190px,1fr));}
+  .empty{
+    border:1px dashed var(--border); border-radius:14px;
+    padding:28px 20px; text-align:center; color:var(--muted); font-size:13.5px;
+    background:linear-gradient(180deg, rgba(255,255,255,.015), transparent);
+  }
+  .empty b{color:var(--text);}
+
+  .card{position:relative; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 16px 14px; box-shadow:var(--shadow);}
+  .card.tilt-a{transform:rotate(-0.6deg);}
+  .card.tilt-b{transform:rotate(0.5deg);}
+  .card .pin{position:absolute; top:-6px; left:18px; width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow:0 2px 5px rgba(0,0,0,.4);}
+  .card h3{margin:4px 0 10px; font-size:15.5px; font-weight:700; padding-right:20px;}
+  .card .del{position:absolute; top:12px; right:10px; background:transparent; border:none; color:var(--muted); padding:4px 6px; font-size:15px; line-height:1;}
+  .card .del:hover{color:var(--danger); transform:none; background:transparent; border:none;}
+  .linklist{list-style:none; margin:0 0 10px; padding:0; display:flex; flex-direction:column; gap:7px;}
+  .linklist li{display:flex; align-items:center; gap:6px; background:var(--surface-2); border:1px solid var(--border); border-radius:9px; padding:7px 9px; flex-wrap:wrap;}
+  .linklist .favi{width:16px;height:16px;border-radius:4px;flex:none; background:var(--accent-ink); opacity:.85; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:800; color:#08211b;}
+  .linklist a{color:var(--text); text-decoration:none; font-size:13px; font-weight:600; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:60px;}
+  .linklist a:hover{color:var(--accent);}
+  .linklist .rm{background:transparent; border:none; color:var(--muted); padding:2px 4px; font-size:13px;}
+  .linklist .rm:hover{color:var(--danger); background:transparent; border:none; transform:none;}
+  .add-link-row{display:flex; gap:6px; margin-top:2px;}
+  .add-link-row input{flex:1; min-width:0; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:7px 9px; color:var(--text); font-size:12.5px;}
+  .add-link-row input:focus{outline:none; border-color:var(--accent-ink);}
+
+  .star-btn{background:transparent; border:none; padding:2px 4px; font-size:14px; color:var(--muted); flex:none;}
+  .star-btn:hover{background:transparent; border:none; transform:none; color:var(--accent);}
+  .star-btn.active{color:var(--accent);}
+
+  select.folder-select{
+    background:var(--bg); border:1px solid var(--border); border-radius:7px;
+    color:var(--muted); font-size:11px; padding:4px 6px; max-width:110px; flex:none;
+  }
+
+  .pdf-row, .generic-row{display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; box-shadow:var(--shadow); flex-wrap:wrap;}
+  .pdf-badge{width:38px;height:38px; border-radius:9px; flex:none; background:linear-gradient(160deg, var(--accent), #c9822a); color:#20150a; font-weight:800; font-size:10.5px; display:flex; align-items:center; justify-content:center;}
+  .type-badge{width:38px;height:38px; border-radius:9px; flex:none; display:flex; align-items:center; justify-content:center; font-size:16px; background:var(--surface-2); border:1px solid var(--border);}
+  .pdf-meta{flex:1; min-width:0;}
+  .pdf-meta .name{font-weight:700; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pdf-meta .sub{color:var(--muted); font-size:11.5px; margin-top:2px;}
+  .pdf-actions{display:flex; gap:6px; align-items:center;}
+
+  .img-card{background:var(--surface); border:1px solid var(--border); border-radius:13px; overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;}
+  .img-thumb-wrap{position:relative; aspect-ratio:1/1; background:#0c0d10; overflow:hidden; cursor:pointer;}
+  .img-thumb-wrap img{width:100%; height:100%; object-fit:cover; display:block;}
+  .img-thumb-wrap .star-btn{position:absolute; top:6px; right:6px; background:rgba(12,13,16,.6); border-radius:6px;}
+  .img-body{padding:9px 10px 11px; display:flex; flex-direction:column; gap:6px;}
+  .img-body .name{font-weight:700; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .img-body .sub{color:var(--muted); font-size:11px;}
+  .img-body .row-actions{display:flex; gap:5px; align-items:center; justify-content:space-between;}
+
+  .stat-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin-bottom:28px;}
+  .stat-card{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px; box-shadow:var(--shadow);}
+  .stat-card .num{font-size:26px; font-weight:800; color:var(--accent);}
+  .stat-card .lbl{font-size:11.5px; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:.06em;}
+  .recent-list{display:flex; flex-direction:column; gap:8px;}
+
+  .folder-item{background:var(--surface); border:1px solid var(--border); border-radius:13px; margin-bottom:12px; overflow:hidden;}
+  .folder-header{display:flex; align-items:center; gap:10px; padding:13px 15px; cursor:pointer;}
+  .folder-header .chev{transition:transform .15s ease; color:var(--muted); font-size:12px;}
+  .folder-header .fname{font-weight:700; font-size:14px; flex:1;}
+  .folder-header .count{font-size:11.5px; color:var(--muted);}
+  .folder-item.open .chev{transform:rotate(90deg);}
+  .folder-body{display:none; padding:0 15px 14px; flex-direction:column; gap:8px;}
+  .folder-item.open .folder-body{display:flex;}
+
+  .modal-overlay{position:fixed; inset:0; background:rgba(8,9,13,.7); display:none; align-items:center; justify-content:center; z-index:100; padding:20px;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); width:100%; max-width:420px; padding:22px;}
+  .modal h3{margin:0 0 4px; font-size:16px;}
+  .modal p.hint{margin:0 0 16px; color:var(--muted); font-size:12.5px;}
+  .field{margin-bottom:12px;}
+  .field label{display:block; font-size:11.5px; color:var(--muted); margin-bottom:6px; letter-spacing:.02em;}
+  .field input{width:100%; background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:9px 11px; color:var(--text); font-size:13.5px;}
+  .field input:focus{outline:none; border-color:var(--accent);}
+  .modal-actions{display:flex; justify-content:flex-end; gap:8px; margin-top:18px;}
+
+  #lightbox{position:fixed; inset:0; background:rgba(6,7,9,.92); display:none; align-items:center; justify-content:center; z-index:150; padding:30px;}
+  #lightbox.open{display:flex;}
+  #lightbox img{max-width:100%; max-height:100%; border-radius:8px; box-shadow:var(--shadow);}
+  #lightbox .lb-close{position:absolute; top:18px; right:22px;}
+
+  #wbOverlay{position:fixed; inset:0; background:var(--bg); z-index:200; display:none; flex-direction:column;}
+  #wbOverlay.open{display:flex;}
+  .wb-bar{display:flex; align-items:center; gap:10px; padding:10px 16px; border-bottom:1px solid var(--border); background:var(--surface); flex-wrap:wrap;}
+  .wb-bar .grow{flex:1;}
+  .swatches{display:flex; gap:6px;}
+  .swatch{width:24px; height:24px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0;}
+  .swatch.active{border-color:#fff;}
+  #wbCanvasWrap{flex:1; position:relative; overflow:hidden; background:#0c0d10;}
+  #wbCanvas{position:absolute; top:0; left:0; touch-action:none; cursor:crosshair;}
+  input[type=range]{accent-color:var(--accent); width:110px;}
+
+  footer{text-align:center; color:var(--muted); font-size:11.5px; padding:20px; opacity:.7;}
+  @media(max-width:640px){
+    .top-row{flex-direction:column; align-items:stretch;}
+    .search-wrap{max-width:none;}
+    .toolbar{justify-content:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand">
+      <span class="lamp"></span>
+      <h1>LinkVault ⭐</h1>
+      <span class="tag">everything for the work in front of you</span>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search projects, links, PDFs, images…">
+    </div>
+    <div class="toolbar">
+      <span id="saveStatus" class="saved">Saved</span>
+      <button class="primary" id="btnSave">Save</button>
+    </div>
+  </div>
+  <div class="top-row row2">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="projects">Projects</button>
+      <button class="tab" data-tab="pdfs">PDFs</button>
+      <button class="tab" data-tab="images">Images</button>
+      <button class="tab" data-tab="favorites">★ Favorites</button>
+      <button class="tab" data-tab="folders">Folders</button>
+    </div>
+    <div class="toolbar">
+      <button class="ghost" id="btnNewProject">＋ Project</button>
+      <button class="ghost" id="btnImportPdf">📄 Import PDF</button>
+      <button class="ghost" id="btnImportImage">🖼️ Import Image</button>
+      <button class="ghost" id="btnNewFolder">📁 New Folder</button>
+      <button class="ink" id="btnWhiteboard">▧ Whiteboard</button>
+    </div>
+  </div>
+  <input type="file" id="pdfInput" accept="application/pdf" multiple="" hidden="">
+  <input type="file" id="imageInput" accept="image/*" multiple="" hidden="">
+</header>
+
+<main id="mainArea"><div><div class="stat-grid"><div class="stat-card"><div class="num">0</div><div class="lbl">Total Projects</div></div><div class="stat-card"><div class="num">0</div><div class="lbl">Total Links</div></div><div class="stat-card"><div class="num">0</div><div class="lbl">Total Images</div></div><div class="stat-card"><div class="num">1</div><div class="lbl">Total PDFs</div></div><div class="stat-card"><div class="num">0</div><div class="lbl">Total Favorites</div></div></div><section class="block"><div class="block-head"><div><span class="eyebrow">Activity</span><h2>Recently added</h2></div></div><div class="recent-list"><div class="generic-row" style="cursor: pointer;"><div class="type-badge">📄</div><div class="pdf-meta"><div class="name">election card (new voter card).pdf</div><div class="sub">pdf · 8/1/2026</div></div></div></div></section></div></main>
+
+<footer>LinkVault ⭐ — stored locally on this device, no account, no internet needed.</footer>
+
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <h3>New project</h3>
+    <p class="hint">Give it a name. You can add links right after.</p>
+    <div class="field"><label for="projTitleInput">Project name</label><input type="text" id="projTitleInput" placeholder="e.g. Semester 5 Research Paper" maxlength="80"></div>
+    <div class="field"><label for="projUrlInput">First link (optional)</label><input type="text" id="projUrlInput" placeholder="https://..."></div>
+    <div class="field"><label for="projLabelInput">Link label (optional)</label><input type="text" id="projLabelInput" placeholder="e.g. Google Doc"></div>
+    <div class="modal-actions">
+      <button class="ghost" id="projCancel">Cancel</button>
+      <button class="primary" id="projCreate">Create project</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="folderModal">
+  <div class="modal">
+    <h3>New folder</h3>
+    <p class="hint">Organize links, PDFs and images into folders.</p>
+    <div class="field"><label for="folderNameInput">Folder name</label><input type="text" id="folderNameInput" placeholder="e.g. Semester 5" maxlength="60"></div>
+    <div class="modal-actions">
+      <button class="ghost" id="folderCancel">Cancel</button>
+      <button class="primary" id="folderCreate">Create folder</button>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox">
+  <button class="ghost icon-only lb-close" id="lbClose">✕</button>
+  <img id="lbImg" src="file:///C:/Users/Administrator/Downloads/linkvault.html" alt="">
+</div>
+
+<div id="wbOverlay">
+  <div class="wb-bar">
+    <button class="ghost icon-only" id="wbClose" title="Close">✕</button>
+    <div class="swatches" id="wbSwatches"><button class="swatch active" style="background: rgb(238, 240, 244); border: 2px solid rgb(255, 255, 255);"></button><button class="swatch" style="background: rgb(232, 163, 61); border: none;"></button><button class="swatch" style="background: rgb(95, 179, 163); border: none;"></button><button class="swatch" style="background: rgb(226, 104, 95); border: none;"></button><button class="swatch" style="background: rgb(122, 162, 247); border: none;"></button><button class="swatch" style="background: rgb(192, 132, 252); border: none;"></button></div>
+    <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px;">Size <input type="range" id="wbSize" min="1" max="28" value="4"></label>
+    <button class="ghost" id="wbEraser">🧽 Eraser</button>
+    <button class="ghost" id="wbClear">Clear</button>
+    <div class="grow"></div>
+    <span id="wbStatus" class="saved" style="font-size:12px;color:var(--muted);">Saved</span>
+    <button class="ghost" id="wbDownload">⬇ Download PNG</button>
+  </div>
+  <div id="wbCanvasWrap"><canvas id="wbCanvas"></canvas></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const DB_NAME = "deskboardDB";
+  const DB_VERSION = 2;
+  let db;
+
+  function openDB(){
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const _db = e.target.result;
+        if(!_db.objectStoreNames.contains("projects")) _db.createObjectStore("projects", {keyPath:"id"});
+        if(!_db.objectStoreNames.contains("pdfs")) _db.createObjectStore("pdfs", {keyPath:"id"});
+        if(!_db.objectStoreNames.contains("whiteboard")) _db.createObjectStore("whiteboard", {keyPath:"id"});
+        if(!_db.objectStoreNames.contains("images")) _db.createObjectStore("images", {keyPath:"id"});
+        if(!_db.objectStoreNames.contains("folders")) _db.createObjectStore("folders", {keyPath:"id"});
+      };
+      req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+      req.onerror = (e) => reject(e);
+    });
+  }
+  function tx(store, mode){ return db.transaction(store, mode).objectStore(store); }
+  function idbGetAll(store){ return new Promise((resolve,reject) => { const r = tx(store,"readonly").getAll(); r.onsuccess = () => resolve(r.result || []); r.onerror = (e) => reject(e); }); }
+  function idbPut(store, value){ return new Promise((resolve,reject) => { const r = tx(store,"readwrite").put(value); r.onsuccess = () => resolve(); r.onerror = (e) => reject(e); }); }
+  function idbDelete(store, id){ return new Promise((resolve,reject) => { const r = tx(store,"readwrite").delete(id); r.onsuccess = () => resolve(); r.onerror = (e) => reject(e); }); }
+  function idbGet(store, id){ return new Promise((resolve,reject) => { const r = tx(store,"readonly").get(id); r.onsuccess = () => resolve(r.result || null); r.onerror = (e) => reject(e); }); }
+
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function fmtSize(bytes){ if(bytes < 1024) return bytes + " B"; if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB"; return (bytes/1024/1024).toFixed(1) + " MB"; }
+  function faviconLetter(url){ try{ const h = new URL(url).hostname.replace("www.",""); return h.charAt(0).toUpperCase(); }catch(e){ return "?"; } }
+
+  let projects = [];
+  let pdfs = [];
+  let images = [];
+  let folders = [];
+  let dirty = false;
+  let activeTab = "dashboard";
+  let searchQuery = "";
+  let openFolderIds = new Set();
+  let createdObjectURLs = [];
+
+  const saveStatusEl = document.getElementById("saveStatus");
+  function markDirty(){ dirty = true; saveStatusEl.textContent = "Unsaved changes"; saveStatusEl.classList.remove("saved"); saveStatusEl.classList.add("dirty"); }
+  function markSaved(){ dirty = false; saveStatusEl.textContent = "Saved"; saveStatusEl.classList.remove("dirty"); saveStatusEl.classList.add("saved"); }
+
+  async function saveAll(){
+    for(const p of projects) await idbPut("projects", p);
+    for(const p of pdfs) await idbPut("pdfs", p);
+    for(const im of images) await idbPut("images", im);
+    for(const f of folders) await idbPut("folders", f);
+    markSaved();
+  }
+  document.getElementById("btnSave").addEventListener("click", saveAll);
+  async function persist(){ markDirty(); await saveAll(); }
+
+  function revokeAllURLs(){ createdObjectURLs.forEach(u => URL.revokeObjectURL(u)); createdObjectURLs = []; }
+  function makeURL(blob){ const u = URL.createObjectURL(blob); createdObjectURLs.push(u); return u; }
+
+  function buildFolderSelect(item, onChanged){
+    const sel = document.createElement("select");
+    sel.className = "folder-select";
+    const noneOpt = document.createElement("option");
+    noneOpt.value = ""; noneOpt.textContent = "No folder";
+    sel.appendChild(noneOpt);
+    folders.forEach(f => {
+      const opt = document.createElement("option");
+      opt.value = f.id; opt.textContent = f.name;
+      if(item.folderId === f.id) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener("change", async () => {
+      item.folderId = sel.value || null;
+      await persist();
+      onChanged && onChanged();
+    });
+    return sel;
+  }
+  function starBtn(item, onChanged){
+    const btn = document.createElement("button");
+    btn.className = "star-btn" + (item.favorite ? " active" : "");
+    btn.textContent = item.favorite ? "★" : "☆";
+    btn.title = item.favorite ? "Remove from favorites" : "Add to favorites";
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      item.favorite = !item.favorite;
+      await persist();
+      onChanged && onChanged();
+    });
+    return btn;
+  }
+
+  const tabsBar = document.getElementById("tabs");
+  tabsBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab");
+    if(!btn) return;
+    activeTab = btn.dataset.tab;
+    document.getElementById("searchInput").value = "";
+    searchQuery = "";
+    render();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    render();
+  });
+
+  function render(){
+    revokeAllURLs();
+    [...tabsBar.children].forEach(t => t.classList.toggle("active", t.dataset.tab === activeTab && !searchQuery));
+    const main = document.getElementById("mainArea");
+    main.innerHTML = "";
+    if(searchQuery){ main.appendChild(renderSearch(searchQuery)); return; }
+    if(activeTab === "dashboard") main.appendChild(renderDashboard());
+    else if(activeTab === "projects") main.appendChild(renderProjectsTab());
+    else if(activeTab === "pdfs") main.appendChild(renderPdfsTab());
+    else if(activeTab === "images") main.appendChild(renderImagesTab());
+    else if(activeTab === "favorites") main.appendChild(renderFavoritesTab());
+    else if(activeTab === "folders") main.appendChild(renderFoldersTab());
+  }
+
+  function sectionEl(eyebrow, title, headerBtn){
+    const s = document.createElement("section");
+    s.className = "block";
+    const head = document.createElement("div");
+    head.className = "block-head";
+    const left = document.createElement("div");
+    const eb = document.createElement("span"); eb.className = "eyebrow"; eb.textContent = eyebrow;
+    const h2 = document.createElement("h2"); h2.textContent = title;
+    left.appendChild(eb); left.appendChild(h2);
+    head.appendChild(left);
+    if(headerBtn) head.appendChild(headerBtn);
+    s.appendChild(head);
+    return s;
+  }
+  function emptyEl(html){ const d = document.createElement("div"); d.className = "empty"; d.innerHTML = html; return d; }
+
+  function renderDashboard(){
+    const wrap = document.createElement("div");
+    const totalLinks = projects.reduce((n,p) => n + p.links.length, 0);
+    const totalFav = projects.reduce((n,p) => n + p.links.filter(l=>l.favorite).length,0) + pdfs.filter(p=>p.favorite).length + images.filter(i=>i.favorite).length;
+    const stats = [["Total Projects", projects.length],["Total Links", totalLinks],["Total Images", images.length],["Total PDFs", pdfs.length],["Total Favorites", totalFav]];
+    const grid = document.createElement("div"); grid.className = "stat-grid";
+    stats.forEach(([lbl,num]) => { const c = document.createElement("div"); c.className = "stat-card"; c.innerHTML = `<div class="num">${num}</div><div class="lbl">${lbl}</div>`; grid.appendChild(c); });
+    wrap.appendChild(grid);
+
+    const recentSec = sectionEl("Activity", "Recently added");
+    let items = [];
+    projects.forEach(p => items.push({type:"project", name:p.title, ts:p.createdAt, action:() => { activeTab="projects"; render(); }}));
+    projects.forEach(p => p.links.forEach(l => items.push({type:"link", name:l.label || l.url, ts:l.createdAt||p.createdAt, action:() => window.open(l.url,"_blank")})));
+    pdfs.forEach(f => items.push({type:"pdf", name:f.name, ts:f.addedAt, action:() => window.open(makeURL(f.blob),"_blank")}));
+    images.forEach(im => items.push({type:"image", name:im.name, ts:im.addedAt, action:() => openLightbox(im)}));
+    items.sort((a,b) => (b.ts||0)-(a.ts||0));
+    items = items.slice(0,10);
+    const list = document.createElement("div"); list.className = "recent-list";
+    const ICON = {project:"🗂️", link:"🔗", pdf:"📄", image:"🖼️"};
+    if(items.length === 0){
+      list.appendChild(emptyEl("Nothing added yet. Start by creating a <b>project</b> or importing a <b>PDF</b> or <b>image</b>."));
+    } else {
+      items.forEach(it => {
+        const row = document.createElement("div"); row.className = "generic-row"; row.style.cursor = "pointer";
+        const badge = document.createElement("div"); badge.className = "type-badge"; badge.textContent = ICON[it.type];
+        const meta = document.createElement("div"); meta.className = "pdf-meta";
+        meta.innerHTML = `<div class="name">${escapeHtml(it.name)}</div><div class="sub">${it.type} · ${it.ts ? new Date(it.ts).toLocaleDateString() : ""}</div>`;
+        row.appendChild(badge); row.appendChild(meta);
+        row.addEventListener("click", it.action);
+        list.appendChild(row);
+      });
+    }
+    recentSec.appendChild(list);
+    wrap.appendChild(recentSec);
+    return wrap;
+  }
+
+  function escapeHtml(s){ const d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
+
+  function renderProjectsTab(){
+    const addBtn = document.createElement("button"); addBtn.className="ghost"; addBtn.textContent="＋ New project";
+    addBtn.addEventListener("click", openProjectModal);
+    const sec = sectionEl("Links & references", "Projects", addBtn);
+    const grid = document.createElement("div"); grid.className = "grid";
+    if(projects.length === 0){ sec.appendChild(emptyEl("No projects yet. <b>＋ New project</b> to start collecting links for something you're working on.")); return sec; }
+    projects.forEach((proj, idx) => grid.appendChild(buildProjectCard(proj, idx)));
+    sec.appendChild(grid);
+    return sec;
+  }
+
+  function buildProjectCard(proj, idx){
+    const card = document.createElement("div");
+    card.className = "card " + (idx % 2 === 0 ? "tilt-a" : "tilt-b");
+    const pin = document.createElement("div"); pin.className = "pin"; card.appendChild(pin);
+    const del = document.createElement("button"); del.className = "del"; del.title = "Delete project"; del.textContent = "✕";
+    del.addEventListener("click", async () => {
+      if(!confirm(`Delete "${proj.title}"?`)) return;
+      projects = projects.filter(p => p.id !== proj.id);
+      await idbDelete("projects", proj.id);
+      await persist(); render();
+    });
+    card.appendChild(del);
+    const h3 = document.createElement("h3"); h3.textContent = proj.title; card.appendChild(h3);
+
+    const ul = document.createElement("ul"); ul.className = "linklist";
+    if(proj.links.length === 0){
+      const li = document.createElement("li"); li.style.color="var(--muted)"; li.style.fontSize="12px"; li.textContent="No links yet";
+      ul.appendChild(li);
+    }
+    proj.links.forEach(link => {
+      const li = document.createElement("li");
+      const favi = document.createElement("span"); favi.className="favi"; favi.textContent = faviconLetter(link.url);
+      const a = document.createElement("a"); a.href=link.url; a.target="_blank"; a.rel="noopener noreferrer"; a.textContent = link.label || link.url; a.title = link.url;
+      const star = starBtn(link, render);
+      const rm = document.createElement("button"); rm.className="rm"; rm.textContent="✕"; rm.title="Remove link";
+      rm.addEventListener("click", async () => { proj.links = proj.links.filter(l => l.id !== link.id); await persist(); render(); });
+      const fsel = buildFolderSelect(link, render);
+      li.appendChild(favi); li.appendChild(a); li.appendChild(star); li.appendChild(fsel); li.appendChild(rm);
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+
+    const row = document.createElement("div"); row.className = "add-link-row";
+    const urlInput = document.createElement("input"); urlInput.placeholder = "Paste link URL";
+    const labelInput = document.createElement("input"); labelInput.placeholder = "Label (optional)"; labelInput.style.maxWidth = "40%";
+    const addBtn = document.createElement("button"); addBtn.textContent = "Add link"; addBtn.className = "ghost small";
+    async function addLink(){
+      let url = urlInput.value.trim(); if(!url) return;
+      if(!/^https?:\/\//i.test(url)) url = "https://" + url;
+      proj.links.push({id: uid(), url, label: labelInput.value.trim(), favorite:false, folderId:null, createdAt: Date.now()});
+      urlInput.value=""; labelInput.value="";
+      await persist(); render();
+    }
+    addBtn.addEventListener("click", addLink);
+    urlInput.addEventListener("keydown", e => { if(e.key==="Enter") addLink(); });
+    row.appendChild(urlInput); row.appendChild(labelInput); row.appendChild(addBtn);
+    card.appendChild(row);
+    return card;
+  }
+
+  const projectModal = document.getElementById("projectModal");
+  const projTitleInput = document.getElementById("projTitleInput");
+  const projUrlInput = document.getElementById("projUrlInput");
+  const projLabelInput = document.getElementById("projLabelInput");
+  function openProjectModal(){ projTitleInput.value=""; projUrlInput.value=""; projLabelInput.value=""; projectModal.classList.add("open"); setTimeout(()=>projTitleInput.focus(),30); }
+  function closeProjectModal(){ projectModal.classList.remove("open"); }
+  document.getElementById("btnNewProject").addEventListener("click", openProjectModal);
+  document.getElementById("projCancel").addEventListener("click", closeProjectModal);
+  projectModal.addEventListener("click", e => { if(e.target===projectModal) closeProjectModal(); });
+  document.getElementById("projCreate").addEventListener("click", async () => {
+    const title = projTitleInput.value.trim();
+    if(!title){ projTitleInput.focus(); return; }
+    const links = [];
+    let url = projUrlInput.value.trim();
+    if(url){ if(!/^https?:\/\//i.test(url)) url = "https://" + url; links.push({id:uid(), url, label:projLabelInput.value.trim(), favorite:false, folderId:null, createdAt:Date.now()}); }
+    const proj = {id: uid(), title, createdAt: Date.now(), links};
+    projects.unshift(proj);
+    await persist();
+    closeProjectModal();
+    activeTab = "projects"; render();
+  });
+
+  const pdfInput = document.getElementById("pdfInput");
+  document.getElementById("btnImportPdf").addEventListener("click", () => pdfInput.click());
+  pdfInput.addEventListener("change", async () => {
+    const files = Array.from(pdfInput.files || []);
+    for(const file of files){ pdfs.unshift({id:uid(), name:file.name, size:file.size, addedAt:Date.now(), blob:file, favorite:false, folderId:null}); }
+    pdfInput.value = "";
+    await persist();
+    activeTab = "pdfs"; render();
+  });
+
+  function renderPdfsTab(){
+    const impBtn = document.createElement("button"); impBtn.className="ghost"; impBtn.textContent="＋ Import PDF";
+    impBtn.addEventListener("click", () => pdfInput.click());
+    const sec = sectionEl("Files", "Imported PDFs", impBtn);
+    if(pdfs.length === 0){ sec.appendChild(emptyEl("No PDFs imported. <b>＋ Import PDF</b> to keep one handy here — it stays saved on this device.")); return sec; }
+    const list = document.createElement("div"); list.style.display="flex"; list.style.flexDirection="column"; list.style.gap="10px";
+    pdfs.forEach(rec => list.appendChild(buildPdfRow(rec)));
+    sec.appendChild(list);
+    return sec;
+  }
+
+  function buildPdfRow(rec){
+    const row = document.createElement("div"); row.className = "pdf-row";
+    const badge = document.createElement("div"); badge.className="pdf-badge"; badge.textContent="PDF";
+    const meta = document.createElement("div"); meta.className="pdf-meta";
+    meta.innerHTML = `<div class="name">${escapeHtml(rec.name)}</div><div class="sub">${fmtSize(rec.size)} · added ${new Date(rec.addedAt).toLocaleDateString()}</div>`;
+    row.appendChild(badge); row.appendChild(meta);
+    const actions = document.createElement("div"); actions.className = "pdf-actions";
+    actions.appendChild(starBtn(rec, render));
+    actions.appendChild(buildFolderSelect(rec, render));
+    const openBtn = document.createElement("button"); openBtn.className="ghost small"; openBtn.textContent="Open";
+    openBtn.addEventListener("click", () => window.open(makeURL(rec.blob), "_blank"));
+    const dlBtn = document.createElement("button"); dlBtn.className="ghost small"; dlBtn.textContent="⬇";
+    dlBtn.title = "Download";
+    dlBtn.addEventListener("click", () => { const a=document.createElement("a"); a.href=makeURL(rec.blob); a.download=rec.name; a.click(); });
+    const delBtn = document.createElement("button"); delBtn.className="ghost danger small"; delBtn.textContent="✕";
+    delBtn.addEventListener("click", async () => {
+      if(!confirm(`Delete "${rec.name}"?`)) return;
+      pdfs = pdfs.filter(p => p.id !== rec.id);
+      await idbDelete("pdfs", rec.id);
+      await persist(); render();
+    });
+    actions.appendChild(openBtn); actions.appendChild(dlBtn); actions.appendChild(delBtn);
+    row.appendChild(actions);
+    return row;
+  }
+
+  const imageInput = document.getElementById("imageInput");
+  document.getElementById("btnImportImage").addEventListener("click", () => imageInput.click());
+  imageInput.addEventListener("change", async () => {
+    const files = Array.from(imageInput.files || []);
+    for(const file of files){ images.unshift({id:uid(), name:file.name, size:file.size, addedAt:Date.now(), blob:file, favorite:false, folderId:null}); }
+    imageInput.value = "";
+    await persist();
+    activeTab = "images"; render();
+  });
+
+  function renderImagesTab(){
+    const impBtn = document.createElement("button"); impBtn.className="ghost"; impBtn.textContent="＋ Import image";
+    impBtn.addEventListener("click", () => imageInput.click());
+    const sec = sectionEl("Files", "Images", impBtn);
+    if(images.length === 0){ sec.appendChild(emptyEl("No images yet. <b>＋ Import image</b> to upload one from this device — it's saved permanently, even after refresh.")); return sec; }
+    const grid = document.createElement("div"); grid.className = "img-grid";
+    images.forEach(im => grid.appendChild(buildImageCard(im)));
+    sec.appendChild(grid);
+    return sec;
+  }
+
+  function buildImageCard(im){
+    const card = document.createElement("div"); card.className = "img-card";
+    const thumbWrap = document.createElement("div"); thumbWrap.className = "img-thumb-wrap";
+    const img = document.createElement("img"); img.src = makeURL(im.blob); img.alt = im.name;
+    thumbWrap.appendChild(img);
+    const star = starBtn(im, render);
+    thumbWrap.appendChild(star);
+    thumbWrap.addEventListener("click", () => openLightbox(im));
+    card.appendChild(thumbWrap);
+
+    const body = document.createElement("div"); body.className = "img-body";
+    const name = document.createElement("div"); name.className = "name"; name.textContent = im.name;
+    const sub = document.createElement("div"); sub.className = "sub"; sub.textContent = fmtSize(im.size);
+    body.appendChild(name); body.appendChild(sub);
+
+    const rowA = document.createElement("div"); rowA.className = "row-actions";
+    rowA.appendChild(buildFolderSelect(im, render));
+    const btnGroup = document.createElement("div"); btnGroup.style.display="flex"; btnGroup.style.gap="4px";
+    const dlBtn = document.createElement("button"); dlBtn.className="ghost small"; dlBtn.textContent="⬇";
+    dlBtn.title="Download";
+    dlBtn.addEventListener("click", (e) => { e.stopPropagation(); const a=document.createElement("a"); a.href=makeURL(im.blob); a.download=im.name; a.click(); });
+    const delBtn = document.createElement("button"); delBtn.className="ghost danger small"; delBtn.textContent="✕";
+    delBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if(!confirm(`Delete "${im.name}"?`)) return;
+      images = images.filter(x => x.id !== im.id);
+      await idbDelete("images", im.id);
+      await persist(); render();
+    });
+    btnGroup.appendChild(dlBtn); btnGroup.appendChild(delBtn);
+    rowA.appendChild(btnGroup);
+    body.appendChild(rowA);
+    card.appendChild(body);
+    return card;
+  }
+
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  function openLightbox(im){ lbImg.src = makeURL(im.blob); lightbox.classList.add("open"); }
+  document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
+  lightbox.addEventListener("click", e => { if(e.target===lightbox) lightbox.classList.remove("open"); });
+
+  function renderFavoritesTab(){
+    const sec = sectionEl("Quick access", "★ Favorites");
+    const favLinks = []; projects.forEach(p => p.links.forEach(l => { if(l.favorite) favLinks.push({item:l, project:p}); }));
+    const favPdfs = pdfs.filter(p=>p.favorite);
+    const favImgs = images.filter(i=>i.favorite);
+    if(favLinks.length===0 && favPdfs.length===0 && favImgs.length===0){
+      sec.appendChild(emptyEl("No favorites yet. Tap the ☆ on any link, PDF, or image to pin it here."));
+      return sec;
+    }
+    const list = document.createElement("div"); list.style.display="flex"; list.style.flexDirection="column"; list.style.gap="10px";
+    favLinks.forEach(({item,project}) => {
+      const row = document.createElement("div"); row.className="generic-row";
+      const badge = document.createElement("div"); badge.className="type-badge"; badge.textContent="🔗";
+      const meta = document.createElement("div"); meta.className="pdf-meta";
+      meta.innerHTML = `<div class="name">${escapeHtml(item.label||item.url)}</div><div class="sub">link · ${escapeHtml(project.title)}</div>`;
+      row.appendChild(badge); row.appendChild(meta);
+      row.appendChild(starBtn(item, render));
+      const openBtn = document.createElement("button"); openBtn.className="ghost small"; openBtn.textContent="Open";
+      openBtn.addEventListener("click", () => window.open(item.url,"_blank"));
+      row.appendChild(openBtn);
+      list.appendChild(row);
+    });
+    favPdfs.forEach(rec => {
+      const row = document.createElement("div"); row.className="generic-row";
+      const badge = document.createElement("div"); badge.className="type-badge"; badge.textContent="📄";
+      const meta = document.createElement("div"); meta.className="pdf-meta";
+      meta.innerHTML = `<div class="name">${escapeHtml(rec.name)}</div><div class="sub">pdf · ${fmtSize(rec.size)}</div>`;
+      row.appendChild(badge); row.appendChild(meta);
+      row.appendChild(starBtn(rec, render));
+      const openBtn = document.createElement("button"); openBtn.className="ghost small"; openBtn.textContent="Open";
+      openBtn.addEventListener("click", () => window.open(makeURL(rec.blob),"_blank"));
+      row.appendChild(openBtn);
+      list.appendChild(row);
+    });
+    favImgs.forEach(im => {
+      const row = document.createElement("div"); row.className="generic-row";
+      const badge = document.createElement("div"); badge.className="type-badge"; badge.textContent="🖼️";
+      const meta = document.createElement("div"); meta.className="pdf-meta";
+      meta.innerHTML = `<div class="name">${escapeHtml(im.name)}</div><div class="sub">image · ${fmtSize(im.size)}</div>`;
+      row.appendChild(badge); row.appendChild(meta);
+      row.appendChild(starBtn(im, render));
+      const openBtn = document.createElement("button"); openBtn.className="ghost small"; openBtn.textContent="View";
+      openBtn.addEventListener("click", () => openLightbox(im));
+      row.appendChild(openBtn);
+      list.appendChild(row);
+    });
+    sec.appendChild(list);
+    return sec;
+  }
+
+  const folderModal = document.getElementById("folderModal");
+  const folderNameInput = document.getElementById("folderNameInput");
+  function openFolderModal(){ folderNameInput.value=""; folderModal.classList.add("open"); setTimeout(()=>folderNameInput.focus(),30); }
+  document.getElementById("btnNewFolder").addEventListener("click", openFolderModal);
+  document.getElementById("folderCancel").addEventListener("click", () => folderModal.classList.remove("open"));
+  folderModal.addEventListener("click", e => { if(e.target===folderModal) folderModal.classList.remove("open"); });
+  document.getElementById("folderCreate").addEventListener("click", async () => {
+    const name = folderNameInput.value.trim();
+    if(!name){ folderNameInput.focus(); return; }
+    folders.push({id:uid(), name, createdAt:Date.now()});
+    await persist();
+    folderModal.classList.remove("open");
+    activeTab = "folders"; render();
+  });
+
+  function renderFoldersTab(){
+    const addBtn = document.createElement("button"); addBtn.className="ghost"; addBtn.textContent="＋ New folder";
+    addBtn.addEventListener("click", openFolderModal);
+    const sec = sectionEl("Organize", "Folders", addBtn);
+    if(folders.length === 0){ sec.appendChild(emptyEl("No folders yet. <b>＋ New folder</b> to group links, PDFs and images together.")); return sec; }
+
+    folders.forEach(folder => {
+      const fItem = document.createElement("div"); fItem.className = "folder-item" + (openFolderIds.has(folder.id) ? " open" : "");
+      const linkItems = []; projects.forEach(p => p.links.forEach(l => { if(l.folderId===folder.id) linkItems.push({item:l, project:p}); }));
+      const pdfItems = pdfs.filter(p=>p.folderId===folder.id);
+      const imgItems = images.filter(i=>i.folderId===folder.id);
+      const count = linkItems.length + pdfItems.length + imgItems.length;
+
+      const head = document.createElement("div"); head.className = "folder-header";
+      head.innerHTML = `<span class="chev">▶</span><span class="fname">${escapeHtml(folder.name)}</span><span class="count">${count} item${count===1?"":"s"}</span>`;
+      const delBtn = document.createElement("button"); delBtn.className="ghost danger small"; delBtn.textContent="Delete";
+      delBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if(!confirm(`Delete folder "${folder.name}"? Items inside will become unfiled.`)) return;
+        linkItems.forEach(({item}) => item.folderId=null);
+        pdfItems.forEach(item => item.folderId=null);
+        imgItems.forEach(item => item.folderId=null);
+        folders = folders.filter(f => f.id !== folder.id);
+        await idbDelete("folders", folder.id);
+        await persist(); render();
+      });
+      head.appendChild(delBtn);
+      head.addEventListener("click", () => {
+        if(openFolderIds.has(folder.id)) openFolderIds.delete(folder.id); else openFolderIds.add(folder.id);
+        render();
+      });
+      fItem.appendChild(head);
+
+      const body = document.createElement("div"); body.className = "folder-body";
+      if(count === 0){
+        const p = document.createElement("div"); p.style.color="var(--muted)"; p.style.fontSize="12.5px"; p.textContent="Nothing in this folder yet — assign items using the folder dropdown on any link, PDF, or image.";
+        body.appendChild(p);
+      }
+      linkItems.forEach(({item,project}) => {
+        const row = document.createElement("div"); row.className="generic-row";
+        const badge = document.createElement("div"); badge.className="type-badge"; badge.textContent="🔗";
+        const meta = document.createElement("div"); meta.className="pdf-meta";
+        meta.innerHTML = `<div class="name">${escapeHtml(item.label||item.url)}</div><div class="sub">${escapeHtml(project.title)}</div>`;
+        row.appendChild(badge); row.appendChild(meta);
+        const openBtn = document.createElement("button"); openBtn.className="ghost small"; openBtn.textContent="Open";
+        openBtn.addEventListener("click", () => window.open(item.url,"_blank"));
+        row.appendChild(openBtn);
+        body.appendChild(row);
+      });
+      pdfItems.forEach(rec => {
+        const row = document.createElement("div"); row.className="generic-row";
+        const badge = document.createElement("div"); badge.className="type-badge"; badge.textContent="📄";
+        const meta = document.createElement("div"); meta.className="pdf-meta";
+        meta.innerHTML = `<div class="name">${escapeHtml(rec.name)}</div><div class="sub">${fmtSize(rec.size)}</div>`;
+        row.appendChild(badge); row.appendChild(meta);
+        const openBtn = document.createElement("button"); openBtn.className="ghost small"; openBtn.textContent="Open";
+        openBtn.addEventListener("click", () => window.open(makeURL(rec.blob),"_blank"));
+        row.appendChild(openBtn);
+        body.appendChild(row);
+      });
+      imgItems.forEach(im => {
+        const row = document.createElement("div"); row.className="generic-row";
+        const badge = document.createElement("div"); badge.className="type-badge"; badge.textContent="🖼️";
+        const meta = document.createElement("div"); meta.className="pdf-meta";
+        meta.innerHTML = `<div class="name">${escapeHtml(im.name)}</div><div class="sub">${fmtSize(im.size)}</div>`;
+        row.appendChild(badge); row.appendChild(meta);
+        const openBtn = document.createElement("button"); openBtn.className="ghost small"; openBtn.textContent="View";
+        openBtn.addEventListener("click", () => openLightbox(im));
+        row.appendChild(openBtn);
+        body.appendChild(row);
+      });
+      fItem.appendChild(body);
+      sec.appendChild(fItem);
+    });
+    return sec;
+  }
+
+  function renderSearch(q){
+    const wrap = document.createElement("div");
+    const sec = sectionEl("Results", `Search: "${q}"`);
+    wrap.appendChild(sec);
+    let any = false;
+
+    const matchedProjects = projects.filter(p => p.title.toLowerCase().includes(q));
+    const matchedLinks = []; projects.forEach(p => p.links.forEach(l => { if((l.label||"").toLowerCase().includes(q) || l.url.toLowerCase().includes(q)) matchedLinks.push({item:l, project:p}); }));
+    const matchedPdfs = pdfs.filter(p => p.name.toLowerCase().includes(q));
+    const matchedImgs = images.filter(i => i.name.toLowerCase().includes(q));
+
+    function addGroup(title, icon, list, render1){
+      if(list.length === 0) return;
+      any = true;
+      const h = document.createElement("div"); h.className = "eyebrow"; h.style.margin = "18px 0 8px"; h.textContent = title;
+      sec.appendChild(h);
+      list.forEach(x => sec.appendChild(render1(x, icon)));
+    }
+    addGroup("Projects", "🗂️", matchedProjects, (p, icon) => {
+      const row = document.createElement("div"); row.className="generic-row"; row.style.cursor="pointer";
+      row.innerHTML = `<div class="type-badge">${icon}</div>`;
+      const meta = document.createElement("div"); meta.className="pdf-meta"; meta.innerHTML = `<div class="name">${escapeHtml(p.title)}</div><div class="sub">${p.links.length} link(s)</div>`;
+      row.appendChild(meta);
+      row.addEventListener("click", () => { document.getElementById("searchInput").value=""; searchQuery=""; activeTab="projects"; render(); });
+      return row;
+    });
+    addGroup("Links", "🔗", matchedLinks, ({item,project}, icon) => {
+      const row = document.createElement("div"); row.className="generic-row";
+      row.innerHTML = `<div class="type-badge">${icon}</div>`;
+      const meta = document.createElement("div"); meta.className="pdf-meta"; meta.innerHTML = `<div class="name">${escapeHtml(item.label||item.url)}</div><div class="sub">${escapeHtml(project.title)}</div>`;
+      row.appendChild(meta);
+      const openBtn = document.createElement("button"); openBtn.className="ghost small"; openBtn.textContent="Open";
+      openBtn.addEventListener("click", () => window.open(item.url,"_blank"));
+      row.appendChild(openBtn);
+      return row;
+    });
+    addGroup("PDFs", "📄", matchedPdfs, (rec, icon) => {
+      const row = document.createElement("div"); row.className="generic-row";
+      row.innerHTML = `<div class="type-badge">${icon}</div>`;
+      const meta = document.createElement("div"); meta.className="pdf-meta"; meta.innerHTML = `<div class="name">${escapeHtml(rec.name)}</div><div class="sub">${fmtSize(rec.size)}</div>`;
+      row.appendChild(meta);
+      const openBtn = document.createElement("button"); openBtn.className="ghost small"; openBtn.textContent="Open";
+      openBtn.addEventListener("click", () => window.open(makeURL(rec.blob),"_blank"));
+      row.appendChild(openBtn);
+      return row;
+    });
+    addGroup("Images", "🖼️", matchedImgs, (im, icon) => {
+      const row = document.createElement("div"); row.className="generic-row";
+      row.innerHTML = `<div class="type-badge">${icon}</div>`;
+      const meta = document.createElement("div"); meta.className="pdf-meta"; meta.innerHTML = `<div class="name">${escapeHtml(im.name)}</div><div class="sub">${fmtSize(im.size)}</div>`;
+      row.appendChild(meta);
+      const openBtn = document.createElement("button"); openBtn.className="ghost small"; openBtn.textContent="View";
+      openBtn.addEventListener("click", () => openLightbox(im));
+      row.appendChild(openBtn);
+      return row;
+    });
+
+    if(!any) sec.appendChild(emptyEl(`No matches for "<b>${escapeHtml(q)}</b>".`));
+    return wrap;
+  }
+
+  const wbOverlay = document.getElementById("wbOverlay");
+  const wbCanvas = document.getElementById("wbCanvas");
+  const wbCtx = wbCanvas.getContext("2d");
+  const wbSize = document.getElementById("wbSize");
+  const wbStatus = document.getElementById("wbStatus");
+  const wbSwatches = document.getElementById("wbSwatches");
+  const wbEraserBtn = document.getElementById("wbEraser");
+  const COLORS = ["#eef0f4","#e8a33d","#5fb3a3","#e2685f","#7aa2f7","#c084fc"];
+  let currentColor = COLORS[0];
+  let erasing = false, drawing = false, lastX=0, lastY=0, wbSaveTimer=null;
+
+  COLORS.forEach((c, i) => {
+    const sw = document.createElement("button");
+    sw.className = "swatch" + (i===0 ? " active" : "");
+    sw.style.background = c; sw.style.border = i===0 ? "2px solid #fff" : "none";
+    sw.addEventListener("click", () => {
+      currentColor = c; erasing = false; wbEraserBtn.style.color = "";
+      [...wbSwatches.children].forEach(s => { s.classList.remove("active"); s.style.border="none"; });
+      sw.classList.add("active"); sw.style.border = "2px solid #fff";
+    });
+    wbSwatches.appendChild(sw);
+  });
+  wbEraserBtn.addEventListener("click", () => { erasing = !erasing; wbEraserBtn.style.color = erasing ? "var(--accent)" : ""; });
+
+  function resizeCanvas(preserve){
+    const wrap = document.getElementById("wbCanvasWrap");
+    const prev = preserve ? wbCanvas.toDataURL() : null;
+    wbCanvas.width = wrap.clientWidth; wbCanvas.height = wrap.clientHeight;
+    wbCtx.fillStyle = "#0c0d10"; wbCtx.fillRect(0,0,wbCanvas.width, wbCanvas.height);
+    if(prev){ const img = new Image(); img.onload = () => wbCtx.drawImage(img,0,0); img.src = prev; }
+  }
+  function pos(e){ const rect = wbCanvas.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; return {x:p.clientX-rect.left, y:p.clientY-rect.top}; }
+  function startDraw(e){ drawing = true; const p = pos(e); lastX=p.x; lastY=p.y; e.preventDefault(); }
+  function draw(e){
+    if(!drawing) return;
+    const p = pos(e);
+    wbCtx.strokeStyle = erasing ? "#0c0d10" : currentColor;
+    wbCtx.lineWidth = erasing ? Number(wbSize.value)*2.2 : Number(wbSize.value);
+    wbCtx.lineCap = "round"; wbCtx.lineJoin = "round";
+    wbCtx.beginPath(); wbCtx.moveTo(lastX,lastY); wbCtx.lineTo(p.x,p.y); wbCtx.stroke();
+    lastX = p.x; lastY = p.y; e.preventDefault(); scheduleWbSave();
+  }
+  function endDraw(){ drawing = false; }
+  wbCanvas.addEventListener("mousedown", startDraw);
+  wbCanvas.addEventListener("mousemove", draw);
+  window.addEventListener("mouseup", endDraw);
+  wbCanvas.addEventListener("touchstart", startDraw, {passive:false});
+  wbCanvas.addEventListener("touchmove", draw, {passive:false});
+  wbCanvas.addEventListener("touchend", endDraw);
+
+  function scheduleWbSave(){
+    wbStatus.textContent = "Unsaved changes"; wbStatus.classList.remove("saved");
+    if(wbSaveTimer) clearTimeout(wbSaveTimer);
+    wbSaveTimer = setTimeout(async () => {
+      await idbPut("whiteboard", {id:"main", dataUrl: wbCanvas.toDataURL()});
+      wbStatus.textContent = "Saved"; wbStatus.classList.add("saved");
+    }, 500);
+  }
+  document.getElementById("wbClear").addEventListener("click", () => {
+    if(!confirm("Clear the whiteboard?")) return;
+    wbCtx.fillStyle = "#0c0d10"; wbCtx.fillRect(0,0,wbCanvas.width, wbCanvas.height); scheduleWbSave();
+  });
+  document.getElementById("wbDownload").addEventListener("click", () => { const a=document.createElement("a"); a.download="whiteboard.png"; a.href=wbCanvas.toDataURL(); a.click(); });
+  async function openWhiteboard(){
+    wbOverlay.classList.add("open"); resizeCanvas(false);
+    const rec = await idbGet("whiteboard", "main");
+    if(rec && rec.dataUrl){ const img=new Image(); img.onload=()=>wbCtx.drawImage(img,0,0); img.src=rec.dataUrl; }
+    wbStatus.textContent = "Saved"; wbStatus.classList.add("saved");
+  }
+  document.getElementById("btnWhiteboard").addEventListener("click", openWhiteboard);
+  document.getElementById("wbClose").addEventListener("click", async () => {
+    await idbPut("whiteboard", {id:"main", dataUrl: wbCanvas.toDataURL()});
+    wbOverlay.classList.remove("open");
+  });
+  window.addEventListener("resize", () => { if(wbOverlay.classList.contains("open")) resizeCanvas(true); });
+
+  async function boot(){
+    await openDB();
+    projects = await idbGetAll("projects");
+    projects.forEach(p => p.links.forEach(l => { if(l.favorite===undefined) l.favorite=false; if(l.folderId===undefined) l.folderId=null; if(l.createdAt===undefined) l.createdAt=p.createdAt; }));
+    projects.sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+    pdfs = await idbGetAll("pdfs");
+    pdfs.forEach(p => { if(p.favorite===undefined) p.favorite=false; if(p.folderId===undefined) p.folderId=null; });
+    pdfs.sort((a,b) => (b.addedAt||0)-(a.addedAt||0));
+    images = await idbGetAll("images");
+    images.forEach(im => { if(im.favorite===undefined) im.favorite=false; if(im.folderId===undefined) im.folderId=null; });
+    images.sort((a,b) => (b.addedAt||0)-(a.addedAt||0));
+    folders = await idbGetAll("folders");
+    folders.sort((a,b) => (a.createdAt||0)-(b.createdAt||0));
+    render();
+    markSaved();
+  }
+  boot();
+
+  window.addEventListener("beforeunload", () => { if(dirty) saveAll(); });
+
+})();
+</script>
+
+
+</body></html>
